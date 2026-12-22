@@ -20,7 +20,7 @@ npm install vanisher
 import { createVanisher } from "vanisher";
 
 const vanisher = createVanisher({
-  deadline: "2025-01-01T23:59:59",
+  deadline: "2031-01-01T23:59:59",
   targetElement: "#my-element"
 });
 ```

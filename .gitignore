@@ -5,7 +5,7 @@ yarn-debug.log*
 yarn-error.log*
 
 # VitePress
-/apps/.vitepress/cache/
+/apps/docs/.vitepress/cache/
 
 # Lock files
 bun.lockb

@@ -5,20 +5,21 @@
   "type": "module",
   "description": "Monorepo for Vanisher package and documentation",
   "workspaces": [
-    "packages",
-    "apps"
+    "apps/*"
   ],
   "scripts": {
-    "build": "npm run build --workspaces",
-    "dev": "npm run dev --workspaces",
-    "test": "npm run test --workspaces",
-    "type-check": "npm run type-check --workspaces",
-    "docs:dev": "npm run dev --workspace=apps",
-    "docs:build": "npm run build --workspace=apps",
-    "docs:preview": "npm run preview --workspace=apps",
-    "package:test": "npm run test --workspace=packages",
-    "package:build": "npm run build --workspace=packages",
-    "package:publish": "npm publish --workspace=packages"
+    "build": "npm run build --workspaces --if-present",
+    "dev": "npm run dev --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "type-check": "npm run type-check --workspaces --if-present",
+    "check": "npm run check --workspace=vanisher",
+    "docs:dev": "npm run dev --workspace=docs",
+    "docs:build": "npm run build --workspace=docs",
+    "docs:preview": "npm run preview --workspace=docs",
+    "package:dev": "npm run dev --workspace=vanisher",
+    "package:test": "npm run test --workspace=vanisher",
+    "package:build": "npm run build --workspace=vanisher",
+    "package:publish": "npm publish --workspace=vanisher"
   },
   "keywords": [
     "monorepo",
