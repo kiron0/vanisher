@@ -1,0 +1,129 @@
+{
+  "name": "vanisher",
+  "version": "1.1.0",
+  "type": "module",
+  "description": "Fade a page or element out by a deadline. Works with JavaScript, React, Next.js, or a script tag.",
+  "sideEffects": [
+    "./dist/index.js"
+  ],
+  "main": "dist/index.cjs",
+  "module": "dist/index.esm.js",
+  "unpkg": "dist/index.js",
+  "jsdelivr": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.esm.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      },
+      "default": "./dist/index.js"
+    },
+    "./react": {
+      "import": {
+        "types": "./dist/react.d.ts",
+        "default": "./dist/react.esm.js"
+      },
+      "require": {
+        "types": "./dist/react.d.cts",
+        "default": "./dist/react.cjs"
+      }
+    },
+    "./next": {
+      "import": {
+        "types": "./dist/next.d.ts",
+        "default": "./dist/next.esm.js"
+      },
+      "require": {
+        "types": "./dist/next.d.cts",
+        "default": "./dist/next.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "node -e \"fs.rmSync('dist',{recursive:true,force:true});fs.copyFileSync('../../LICENSE','LICENSE')\" && rollup -c",
+    "dev": "rollup -c -w",
+    "type-check": "tsc --noEmit && tsc -p tsconfig.test.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "format": "prettier --write \"**/*.{ts,tsx,json,md}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,mjs,json,md}\"",
+    "check": "npm run format:check && npm run type-check && npm run test && npm run build",
+    "prepublishOnly": "npm run check"
+  },
+  "keywords": [
+    "vanisher",
+    "opacity",
+    "deadline",
+    "website",
+    "typescript",
+    "browser",
+    "react",
+    "jsx",
+    "tsx",
+    "nextjs",
+    "fade",
+    "countdown",
+    "timer",
+    "website-vanish",
+    "opacity-control",
+    "deadline-timer",
+    "react-component",
+    "nextjs-component",
+    "website-vanisher"
+  ],
+  "author": "Toufiq Hasan Kiron",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kiron0/vanisher",
+    "directory": "apps/package"
+  },
+  "homepage": "https://vanisher.js.org",
+  "bugs": {
+    "url": "https://github.com/kiron0/vanisher/issues"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "peerDependencies": {
+    "react": ">=17",
+    "react-dom": ">=17"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@rollup/plugin-node-resolve": "^16.0.1",
+    "@rollup/plugin-terser": "^1.1.0",
+    "@rollup/plugin-typescript": "^12.1.4",
+    "@types/node": "^26.6.12",
+    "@types/react": "^18.2.0 || ^19.0.0",
+    "@types/react-dom": "^18.2.0 || ^19.0.0",
+    "jsdom": "^31.3.0",
+    "prettier": "^3.6.2",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "rollup": "^4.47.1",
+    "rollup-plugin-dts": "^6.2.3",
+    "tslib": "^2.8.1",
+    "typescript": "^5.9.2",
+    "vitest": "^5.1.2"
+  }
+}
