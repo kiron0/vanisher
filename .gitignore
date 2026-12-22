@@ -10,3 +10,4 @@ apps/docs/.vitepress/cache/
 .env
 .env.*
 .DS_Store
+apps/package/LICENSE

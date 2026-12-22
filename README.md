@@ -119,24 +119,9 @@ The components take these as props, except `targetElement`, plus `fallback`, `cl
 > [!IMPORTANT]
 > VanisherJS changes how content looks, not who can read it. The content stays in the page source, so check payments and access on your server.
 
-## Development
+## Contributing
 
-| Folder                         | What is inside             |
-| ------------------------------ | -------------------------- |
-| [`apps/package`](apps/package) | The `vanisher` npm package |
-| [`apps/docs`](apps/docs)       | The documentation site     |
-
-With Node.js 22.22.2 or newer:
-
-```bash
-npm ci
-npm run check
-npm run docs:dev
-```
-
-`npm run check` runs the format check, type-check, tests, and build.
-
-**Release:** update the version in `apps/package/package.json` and add an entry to the [changelog](apps/package/CHANGELOG.md). Once CI passes on `main`, the tag and GitHub release are created for you. Then run `npm run package:publish`.
+Setup, tests, and pull requests are covered in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

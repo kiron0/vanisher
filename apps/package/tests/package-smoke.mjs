@@ -11,6 +11,10 @@ const require = createRequire(
 );
 const packageRoot = path.dirname(require.resolve("vanisher/package.json"));
 const manifest = require("vanisher/package.json");
+assert.match(
+  await readFile(path.join(packageRoot, "LICENSE"), "utf8"),
+  /MIT License/,
+);
 
 const importEntry = (entry) =>
   import(
