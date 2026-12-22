@@ -1,6 +1,6 @@
 # Configuration
 
-VanisherJS provides extensive configuration options to customize behavior for different use cases.
+Every option VanisherJS accepts, with examples.
 
 ## Basic Configuration
 

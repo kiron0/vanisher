@@ -43,9 +43,9 @@ function PromotionalBanner() {
         margin: "20px 0",
       }}
     >
-      <h2>🎉 Special Offer!</h2>
+      <h2>Special offer</h2>
       <p>This offer expires on December 31st, 2030</p>
-      <p>Don't miss out on this amazing deal!</p>
+      <p>20% off all annual plans</p>
     </VanisherReactWrapper>
   );
 }
@@ -73,7 +73,7 @@ function LimitedContent() {
       <div className="limited-content">
         <h1>Exclusive Content</h1>
         <p>This content will fade out by the deadline</p>
-        <p>Make sure to read it while you can!</p>
+        <p>It is no longer available after that</p>
       </div>
     </VanisherReactWrapper>
   );
@@ -304,7 +304,7 @@ export default VanisherContent;
 
 .content {
   padding: 20px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #1f1b16;
   color: white;
 }
 

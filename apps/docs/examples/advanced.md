@@ -1,6 +1,6 @@
 # Advanced Scenarios
 
-Discover advanced patterns for complex applications, including dynamic deadlines, multiple instances, and sophisticated use cases.
+Patterns for changing deadlines, running several instances, and handling errors.
 
 ## Dynamic Deadline Management
 

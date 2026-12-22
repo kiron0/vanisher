@@ -1,6 +1,6 @@
 # React Components
 
-VanisherJS provides React components for seamless integration with React applications.
+A React component that fades its children out by a deadline.
 
 ## `VanisherReactWrapper`
 
@@ -57,7 +57,7 @@ function PromotionalBanner() {
         borderRadius: "8px",
       }}
     >
-      <h2>🎉 Special Offer!</h2>
+      <h2>Special offer</h2>
       <p>This offer expires on December 31st, 2030</p>
     </VanisherReactWrapper>
   );

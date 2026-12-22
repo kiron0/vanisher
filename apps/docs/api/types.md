@@ -1,6 +1,6 @@
 # Types
 
-VanisherJS provides comprehensive TypeScript type definitions for all its functionality.
+The TypeScript types exported by VanisherJS.
 
 ## Core Types
 

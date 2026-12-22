@@ -3,7 +3,7 @@ import { defineConfig } from "vitepress";
 export default defineConfig({
   title: "VanisherJS",
   description:
-    "Gradually fade out websites and elements with deadline-based opacity control",
+    "Fade a page or element out by a deadline. Works with JavaScript, React, Next.js, or a script tag.",
 
   base: "/",
 
@@ -12,14 +12,18 @@ export default defineConfig({
   metaChunk: true,
 
   head: [
-    ["link", { rel: "icon", type: "image/png", href: "/favicon.png" }],
+    ["link", { rel: "icon", type: "image/svg+xml", href: "/logo.svg" }],
+    [
+      "link",
+      { rel: "alternate icon", type: "image/png", href: "/favicon.png" },
+    ],
     ["link", { rel: "apple-touch-icon", href: "/apple-touch-icon.png" }],
     ["meta", { property: "og:type", content: "website" }],
     [
       "meta",
       {
         property: "og:title",
-        content: "VanisherJS - Fade out by deadline",
+        content: "VanisherJS - Fade any page out by its deadline",
       },
     ],
     [
@@ -27,10 +31,23 @@ export default defineConfig({
       {
         property: "og:description",
         content:
-          "Gradually fade out websites and elements with deadline-based opacity control",
+          "Fade a page or element out by a deadline. Works with JavaScript, React, Next.js, or a script tag.",
       },
     ],
-    ["meta", { property: "og:image", content: "https://vanisher.js.org/og-image.png" }],
+    [
+      "meta",
+      { property: "og:image", content: "https://vanisher.js.org/og-image.png" },
+    ],
+    ["meta", { property: "og:image:width", content: "1200" }],
+    ["meta", { property: "og:image:height", content: "630" }],
+    [
+      "meta",
+      {
+        property: "og:image:alt",
+        content:
+          "The same invoice at 30, 15, and 3 days left, fading each time",
+      },
+    ],
     ["meta", { property: "og:url", content: "https://vanisher.js.org" }],
     // Twitter
     ["meta", { name: "twitter:card", content: "summary_large_image" }],
@@ -38,7 +55,7 @@ export default defineConfig({
       "meta",
       {
         name: "twitter:title",
-        content: "VanisherJS - Fade out by deadline",
+        content: "VanisherJS - Fade any page out by its deadline",
       },
     ],
     [
@@ -46,16 +63,22 @@ export default defineConfig({
       {
         name: "twitter:description",
         content:
-          "Gradually fade out websites and elements with deadline-based opacity control",
+          "Fade a page or element out by a deadline. Works with JavaScript, React, Next.js, or a script tag.",
       },
     ],
-    ["meta", { name: "twitter:image", content: "https://vanisher.js.org/og-image.png" }],
+    [
+      "meta",
+      {
+        name: "twitter:image",
+        content: "https://vanisher.js.org/og-image.png",
+      },
+    ],
   ],
 
   themeConfig: {
     logo: {
-      src: "/favicon.png",
-      alt: "VanisherJS Logo",
+      src: "/logo.svg",
+      alt: "",
     },
     siteTitle: "VanisherJS",
     nav: [
@@ -123,7 +146,7 @@ export default defineConfig({
     ],
     footer: {
       message: "Released under the MIT License.",
-      copyright: `Copyright &copy;${new Date().getFullYear()} Toufiq Hasan Kiron`,
+      copyright: `Copyright &copy; ${new Date().getFullYear()} Toufiq Hasan Kiron`,
     },
   },
   vite: {

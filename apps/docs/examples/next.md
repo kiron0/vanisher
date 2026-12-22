@@ -14,7 +14,7 @@ export default function EventPage() {
     <VanisherNextWrapper deadline="2030-12-31T23:59:59">
       <div className="event-details">
         <h1>Annual Conference</h1>
-        <p>Join us for an amazing event!</p>
+        <p>Two days of talks and workshops</p>
         <p>Registration closes on December 31st</p>
         <p>This content will gradually fade out as the deadline approaches.</p>
       </div>
@@ -36,14 +36,14 @@ export default function PromotionalPage() {
       deadline="2030-12-31T23:59:59"
       className="promo-wrapper"
       style={{
-        background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+        background: "#1f1b16",
         color: "white",
         padding: "2rem",
         borderRadius: "12px",
         margin: "2rem 0",
       }}
     >
-      <h1>🎉 Limited Time Offer!</h1>
+      <h1>Limited time offer</h1>
       <p>Get 50% off until December 31st, 2030</p>
       <p>This offer will gradually disappear as time runs out</p>
       <button className="cta-button">Claim Offer</button>
@@ -109,7 +109,7 @@ export default function HomePage() {
         fallback={<div>Welcome offer has expired</div>}
       >
         <div className="welcome-offer">
-          <h2>🎁 Welcome Offer!</h2>
+          <h2>Welcome offer</h2>
           <p>New users get 20% off their first purchase</p>
           <p>This offer expires on December 31st, 2030</p>
         </div>
@@ -141,7 +141,7 @@ export default function HomePage() {
         fallback={<div>Welcome offer has expired</div>}
       >
         <div className="welcome-offer">
-          <h2>🎁 Welcome Offer!</h2>
+          <h2>Welcome offer</h2>
           <p>New users get 20% off their first purchase</p>
           <p>This offer expires on December 31st, 2030</p>
         </div>
@@ -208,7 +208,7 @@ export default function StyledPage() {
       padding: "20px",
     },
     offer: {
-      background: "linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%)",
+      background: "#1f1b16",
       color: "white",
       padding: "30px",
       borderRadius: "15px",
@@ -246,9 +246,9 @@ export default function StyledPage() {
         fallback={<div>Offer has expired</div>}
       >
         <div style={styles.offer}>
-          <h1 style={styles.title}>🎉 Flash Sale!</h1>
+          <h1 style={styles.title}>Flash sale</h1>
           <p style={styles.description}>
-            Don't miss this incredible offer! Get up to 50% off selected items.
+            Up to 50% off selected items.
             This sale will gradually disappear as time runs out.
           </p>
           <button style={styles.button}>Shop Now</button>

@@ -1,6 +1,6 @@
 # Next.js Components
 
-VanisherJS provides Next.js-optimized components for seamless integration with Next.js applications.
+A Next.js component that fades its children out by a deadline.
 
 ## `VanisherNextWrapper`
 
@@ -32,7 +32,7 @@ export default function EventPage() {
     <VanisherNextWrapper deadline="2030-12-31T23:59:59">
       <div className="event-details">
         <h1>Annual Conference</h1>
-        <p>Join us for an amazing event!</p>
+        <p>Two days of talks and workshops</p>
         <p>Registration closes on December 31st</p>
       </div>
     </VanisherNextWrapper>
@@ -53,13 +53,13 @@ export default function PromotionalPage() {
       deadline="2030-12-31T23:59:59"
       className="promo-wrapper"
       style={{
-        background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+        background: "#1f1b16",
         color: "white",
         padding: "2rem",
         borderRadius: "12px",
       }}
     >
-      <h1>🎉 Limited Time Offer!</h1>
+      <h1>Limited time offer</h1>
       <p>Get 50% off until December 31st, 2030</p>
       <button className="cta-button">Claim Offer</button>
     </VanisherNextWrapper>
@@ -148,7 +148,7 @@ The `VanisherNextWrapper` is specifically designed for Next.js applications:
   fallback={
     <div className="expired-message">
       <h2>This offer has expired</h2>
-      <p>Check back for new offers soon!</p>
+      <p>Check back for new offers</p>
     </div>
   }
 >

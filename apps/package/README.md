@@ -1,64 +1,54 @@
+<img src="https://vanisher.js.org/logo.png" alt="" width="72" height="72">
+
 # VanisherJS
 
-Gradually fades out any website or element by reducing opacity over time until a specified deadline. Perfect for unpaid invoices, expiring offers, or time-sensitive content. Includes React and Next.js components, dynamic updates, and full TypeScript support.
+Fade any page or element out by its deadline. Set a date, and VanisherJS lowers the opacity as it gets closer, until nothing is left to see or click.
 
-## Features
+[Documentation](https://vanisher.js.org) · [npm](https://www.npmjs.com/package/vanisher) · [Changelog](https://github.com/kiron0/vanisher/blob/main/apps/package/CHANGELOG.md)
 
-- Deadline-based opacity control
-- Lightweight with zero dependencies
-- Framework agnostic (vanilla JS, React, Next.js)
-- Full TypeScript support
-- Responsive and customizable
+![The same invoice at 30, 15, and 3 days left, fading each time](https://vanisher.js.org/og-image.png)
 
-## Quick Start
+## Install
 
 ```bash
 npm install vanisher
 ```
 
-### Basic Usage
+## Usage
 
 ```javascript
 import { createVanisher } from "vanisher";
 
 const vanisher = createVanisher({
-  deadline: "2031-01-01T23:59:59",
-  targetElement: "#my-element",
+  startDate: "2030-12-01T00:00:00Z",
+  deadline: "2030-12-31T23:59:59Z",
+  targetElement: "#invoice",
+  onDeadlineReached: () => console.log("Overdue"),
 });
 ```
 
-### React Component
+Call `vanisher.updateOptions({ deadline })` to move the deadline, and `vanisher.destroy()` to stop and restore the element's own styles.
+
+### React
 
 ```jsx
 import { VanisherReactWrapper } from "vanisher/react";
 
-function App() {
+export function Invoice() {
   return (
-    <VanisherReactWrapper deadline="2031-01-01T23:59:59">
-      <h1>This content will fade out by January 1st, 2031</h1>
+    <VanisherReactWrapper
+      deadline="2030-12-31T23:59:59Z"
+      fallback={<p>This invoice is overdue</p>}
+    >
+      <h1>Invoice 0142</h1>
     </VanisherReactWrapper>
   );
 }
 ```
 
-### Next.js Component
+### Next.js
 
-```jsx
-"use client";
-
-import { VanisherNextWrapper } from "vanisher/next";
-
-export default function Page() {
-  return (
-    <VanisherNextWrapper
-      deadline="2031-01-01T23:59:59"
-      fallback={<div>Content has expired</div>}
-    >
-      <h1>Next.js optimized fading content</h1>
-    </VanisherNextWrapper>
-  );
-}
-```
+Use `VanisherNextWrapper` from `vanisher/next`. It takes the same props and can be rendered from a Server Component. Add `"use client"` to your file when you pass `onDeadlineReached`.
 
 ## Options
 
@@ -92,27 +82,6 @@ The React and Next.js wrappers take the same options except `targetElement`, plu
 
 VanisherJS only changes how content looks in the browser. The content stays in the page source, so enforce payment, trial, and access rules on your server.
 
-## Package Exports
-
-```javascript
-// Core functionality
-import { createVanisher } from "vanisher";
-
-// React components
-import { VanisherReactWrapper } from "vanisher/react";
-
-// Next.js components
-import { VanisherNextWrapper } from "vanisher/next";
-```
-
-## Documentation
-
-**[Full Documentation](https://vanisher.js.org)** - Complete guides, API reference, and examples
-
 ## License
 
-MIT License - see [LICENSE](https://github.com/kiron0/vanisher/blob/main/LICENSE) for details.
-
----
-
-_"VanisherJS: Fade out by deadline"_
+[MIT](https://github.com/kiron0/vanisher/blob/main/LICENSE)

@@ -1,6 +1,6 @@
 # Quick Start
 
-Get up and running with VanisherJS in minutes! This guide will walk you through the most common use cases and get you familiar with the core concepts.
+The most common ways to use VanisherJS, from a single element to a whole site.
 
 ## Basic Vanilla JavaScript Usage
 
@@ -82,7 +82,7 @@ function PromotionalBanner() {
         color: "white",
       }}
     >
-      <h2>🎉 Special Offer!</h2>
+      <h2>Special offer</h2>
       <p>This offer expires on December 31st, 2030</p>
     </VanisherReactWrapper>
   );
@@ -122,7 +122,7 @@ export default function EventPage() {
     <VanisherNextWrapper deadline="2030-12-31T23:59:59">
       <div className="event-details">
         <h1>Annual Conference</h1>
-        <p>Join us for an amazing event!</p>
+        <p>Two days of talks and workshops</p>
         <p>Registration closes on December 31st</p>
       </div>
     </VanisherNextWrapper>

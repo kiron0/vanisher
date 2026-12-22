@@ -42,7 +42,7 @@ Test the Next.js environment detection and fallback behavior.
 
 Each example includes:
 
-- **Complete code** - Ready to run implementations
+- **Complete code** - ready to run
 - **Step-by-step explanations** - Understand how each part works
 - **Best practices** - Learn recommended patterns
 - **Troubleshooting tips** - Common issues and solutions
@@ -64,14 +64,14 @@ open basic-usage.html
 
 ### Online Demos
 
-Visit the [VanisherJS website](https://vanisher.js.org) for live examples and interactive demos.
+Drag the slider on the [home page](https://vanisher.js.org) to see how opacity follows the deadline.
 
 ## Contributing Examples
 
-Have a great example? We'd love to see it! Submit a pull request with your example code and documentation.
+To add an example, open a pull request with the code and a short explanation.
 
 ## Next Steps
 
-- **[Guide](/guide/introduction)** - Comprehensive usage guide
+- **[Guide](/guide/introduction)** - How to install and configure VanisherJS
 - **[API Reference](/api/core-api)** - Complete API documentation
 - **[Installation](/guide/installation)** - Get started with VanisherJS

@@ -1,10 +1,10 @@
 # How It Works
 
-Understanding how VanisherJS works internally will help you make the most of its features and troubleshoot any issues.
+How VanisherJS turns a deadline into an opacity, and when it updates the page.
 
 ## Core Architecture
 
-VanisherJS is built around a simple but powerful concept: **time-based opacity calculation**. The library continuously calculates how much time remains until a deadline and applies the appropriate opacity to target elements.
+VanisherJS works out how much time is left until the deadline and sets the element's opacity to match.
 
 ## Internal Workflow
 
@@ -74,7 +74,7 @@ element.style.opacity = opacity.toString();
 **Benefits:**
 
 - Hardware-accelerated animations
-- Smooth, professional appearance
+- Smooth changes between updates
 - Configurable duration and easing
 - Pointer, selection, and keyboard interaction disabled (`inert`) when the deadline is reached
 

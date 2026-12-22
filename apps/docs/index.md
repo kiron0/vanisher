@@ -1,141 +1,94 @@
 ---
 layout: home
-title: "VanisherJS - Fade out by deadline"
+title: "VanisherJS - Fade any page out by its deadline"
 titleTemplate: false
 
 hero:
   name: VanisherJS
-  text: Fade out by deadline
-  tagline: Gradually reduce opacity over time until a specified deadline. Perfect for unpaid invoices, expiring offers, or time-sensitive content.
-  image:
-    src: "/logo.png"
-    alt: "VanisherJS Logo"
-    width: 1024
-    height: 1024
+  text: Fade any page out by its deadline
+  tagline: Set a date. VanisherJS lowers the opacity of a page or element as the date gets closer, until nothing is left to see or click.
   actions:
     - theme: brand
-      text: Get Started
-      link: /guide/introduction
+      text: Get started
+      link: /guide/installation
     - theme: alt
       text: View on GitHub
-      link: https://github.com/kiron0/vanisher/tree/main/apps/package
+      link: https://github.com/kiron0/vanisher
 
 features:
-  - icon: 🕐
-    title: Deadline-Based Fading
-    details: Set a specific date/time for complete fade-out. VanisherJS automatically calculates and applies opacity based on time remaining.
-  - icon: 🎯
-    title: Element Targeting
-    details: Target specific elements or entire websites. Choose which content to fade with CSS selectors or DOM elements.
-  - icon: ⚡
-    title: Smooth Transitions
-    details: Configurable fade duration and update intervals. Uses CSS transitions for hardware-accelerated animations.
-  - icon: 🔄
-    title: Dynamic Updates
-    details: Real-time opacity calculations based on time remaining. Continuous monitoring with configurable update frequency.
-  - icon: ⚛️
-    title: React Integration
-    details: Seamless React component wrapper with automatic environment detection and SSR considerations.
-  - icon: 🚀
-    title: Next.js Support
-    details: Optimized Next.js components with built-in SSR handling and fallback content support.
-  - icon: 📱
-    title: Universal Support
-    details: Works with vanilla JavaScript, React, Next.js, and script tags. No framework dependencies required.
-  - icon: 🔧
-    title: TypeScript Ready
-    details: Full TypeScript support with comprehensive type definitions and IntelliSense support.
-  - icon: 📦
-    title: Lightweight & Fast
-    details: Zero dependencies, minimal bundle size, and blazing fast performance.
+  - title: One element or the whole page
+    details: Pass a CSS selector or a DOM element. Leave it out to fade the entire body.
+  - title: On time
+    details: The callback runs once, at the deadline, whatever update interval you choose.
+  - title: Remembers its progress
+    details: Set a start date and the fade continues across page loads instead of starting over.
+  - title: React and Next.js
+    details: Wrapper components for both, with a fallback to show once the deadline is reached.
+  - title: Works from a script tag
+    details: Add a data-deadline attribute. No build step and no JavaScript to write.
+  - title: No dependencies
+    details: Written in TypeScript, with types included. React is needed only for the wrappers.
 ---
 
 ## Quick Examples
 
-### Basic Usage
+::: code-group
 
-```html
-<div id="vanisher-element">This element will fade out by the deadline</div>
-```
-
-```javascript
+```javascript [JavaScript]
 import { createVanisher } from "vanisher";
 
-const vanisher = createVanisher({
-  deadline: "2031-01-01T23:59:59",
-  targetElement: "#vanisher-element",
+createVanisher({
+  deadline: "2030-12-31T23:59:59Z",
+  targetElement: "#invoice",
 });
 ```
 
-### React Component
-
-```jsx
+```jsx [React]
 import { VanisherReactWrapper } from "vanisher/react";
 
-function App() {
+export function Invoice() {
   return (
-    <VanisherReactWrapper deadline="2031-01-01T23:59:59">
-      <h1>This content will fade out by January 1st, 2031</h1>
+    <VanisherReactWrapper
+      deadline="2030-12-31T23:59:59Z"
+      fallback={<p>This invoice is overdue</p>}
+    >
+      <h1>Invoice 0142</h1>
     </VanisherReactWrapper>
   );
 }
 ```
 
-### Next.js Component
-
-```jsx
+```jsx [Next.js]
 import { VanisherNextWrapper } from "vanisher/next";
 
 export default function Page() {
   return (
     <VanisherNextWrapper
-      deadline="2031-01-01T23:59:59"
-      fallback={<div>Content has expired</div>}
+      deadline="2030-12-31T23:59:59Z"
+      fallback={<p>This invoice is overdue</p>}
     >
-      <h1>Next.js optimized fading content</h1>
+      <h1>Invoice 0142</h1>
     </VanisherNextWrapper>
   );
 }
 ```
 
-## Why VanisherJS?
+```html [Script tag]
+<script
+  src="https://unpkg.com/vanisher@1.1.0/dist/index.js"
+  data-deadline="2030-12-31T23:59:59Z"
+  data-target="#invoice"
+></script>
+```
 
-VanisherJS is a powerful JavaScript library that automatically fades out websites and elements based on time deadlines. It's designed to be simple to use while providing powerful customization options for various use cases.
-
-## Key Features
-
-- **Deadline-Based Fading**: Set a deadline date, and VanisherJS automatically calculates and applies the appropriate opacity
-- **Lightweight & Fast**: Zero dependencies, minimal bundle size, and optimized performance
-- **Framework Agnostic**: Works with any framework or library, or no framework at all
-- **TypeScript Ready**: Full type safety with comprehensive type definitions
-- **Universal Support**: Browser, React, Next.js, and script tag compatibility
-- **Customizable**: Fine-tune behavior with extensive configuration options
+:::
 
 ## Use Cases
 
-- **Invoice Management**: Fade out unpaid invoices after due dates
-- **Limited Offers**: Gradually hide promotional content as expiration approaches
-- **Event Countdowns**: Create urgency with fading event pages
-- **Trial Periods**: Soften access to expiring trial features
-- **Seasonal Content**: Automatically hide seasonal promotions
-- **Maintenance Windows**: Prepare users for scheduled downtime
+- **Unpaid invoices:** fade a client's site until the payment arrives
+- **Limited offers:** let a promotion disappear as it runs out
+- **Event pages:** fade registration as the closing date approaches
+- **Trials:** show that access is ending before it does
+- **Seasonal content:** remove a banner without a deploy
 
-## Package Exports
-
-```javascript
-// Core functionality
-import { createVanisher, Vanisher } from 'vanisher';
-
-// React components
-import { VanisherReactWrapper } from 'vanisher/react';
-
-// Next.js components
-import { VanisherNextWrapper } from 'vanisher/next';
-
-// TypeScript types
-import type { VanisherOptions, VanisherResult } from 'vanisher';
-```
-
----
-
-_"VanisherJS: Fade out by deadline"_
+VanisherJS changes how content looks, not who can read it. The content stays in the page source, so [enforce access on your server](/guide/configuration#security).

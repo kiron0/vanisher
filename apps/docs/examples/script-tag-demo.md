@@ -21,7 +21,7 @@ See how to use VanisherJS without a package manager using script tags and CDN.
       }
 
       .demo-section {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: #1f1b16;
         color: white;
         padding: 30px;
         border-radius: 12px;
@@ -73,10 +73,10 @@ See how to use VanisherJS without a package manager using script tags and CDN.
     </style>
   </head>
   <body>
-    <h1>🚀 VanisherJS Script Tag Demo</h1>
+    <h1>VanisherJS Script Tag Demo</h1>
 
     <div class="demo-section" id="fade-content">
-      <h2>This content will fade out!</h2>
+      <h2>This content will fade out</h2>
       <p>
         This content will gradually become transparent until the deadline is
         reached.

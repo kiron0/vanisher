@@ -1,6 +1,6 @@
 # Deadlines
 
-Understanding how to work with deadlines is crucial for effective use of VanisherJS. This guide covers all deadline formats, handling edge cases, and best practices.
+The date formats VanisherJS accepts, how it treats timezones, and what happens with invalid or past dates.
 
 ## Deadline Formats
 

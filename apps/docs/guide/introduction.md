@@ -1,6 +1,6 @@
 # Introduction
 
-VanisherJS is a powerful JavaScript library that automatically fades out websites and elements based on time deadlines. It's designed to be simple to use while providing powerful customization options for various use cases.
+VanisherJS is a JavaScript library that fades a page or element out by a deadline.
 
 ## What is VanisherJS?
 
