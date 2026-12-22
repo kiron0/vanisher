@@ -1,33 +1,51 @@
-# VanisherJS
+<p align="center">
+  <img src="apps/docs/public/logo.png" width="96" height="96" alt="VanisherJS icon" />
+</p>
 
-VanisherJS fades a web page, or one part of it, until it disappears at a deadline you set. It works with plain JavaScript, React, Next.js, or a single script tag.
+<h1 align="center">VanisherJS</h1>
 
-Documentation and live demo: [vanisher.js.org](https://vanisher.js.org)
+<p align="center">
+  Fade any web page, or one part of it, until it disappears at your deadline.
+</p>
 
-![The same invoice at 30, 15, and 3 days left, fading each time](https://vanisher.js.org/og-image.png)
+<p align="center">
+  <a href="https://github.com/kiron0/vanisher/actions/workflows/ci.yml"><img src="https://github.com/kiron0/vanisher/actions/workflows/ci.yml/badge.svg" alt="CI status" /></a>
+  <a href="https://www.npmjs.com/package/vanisher"><img src="https://img.shields.io/npm/v/vanisher?color=f97015" alt="npm version" /></a>
+  <img src="https://img.shields.io/badge/types-included-3178c6?logo=typescript&logoColor=white" alt="TypeScript types included" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license" /></a>
+</p>
+
+<p align="center">
+  <a href="https://vanisher.js.org"><strong>Documentation</strong></a> ·
+  <a href="https://vanisher.js.org/guide/quick-start">Quick start</a> ·
+  <a href="https://vanisher.js.org/examples/overview">Examples</a> ·
+  <a href="apps/package/CHANGELOG.md">Changelog</a>
+</p>
+
+<p align="center">
+  <img src=".github/assets/hero.png" width="100%" alt="The same invoice with 30, 15, and 3 days left: fully visible, half faded, and almost gone" />
+</p>
 
 ## Features
 
-- Fade one element or the whole page
-- Keep the fade's progress across page loads with a start date
-- Run your own code once, exactly at the deadline
-- Extend the deadline, reset the fade, or restore the element at any time
-- React and Next.js components, with content to show after the deadline
-- TypeScript types included, no runtime dependencies
+- **One element or the whole page.** Pass a CSS selector, or leave it out to fade everything.
+- **Survives a reload.** Set a start date and the fade continues where it should be.
+- **On time.** Your code runs once, exactly at the deadline.
+- **Easy to undo.** Extend the deadline or restore the element whenever you want.
+- **React and Next.js components.** Show something else once the deadline has passed.
+- **Small.** No runtime dependencies, and TypeScript types are included.
 
-## Installation
+## Install
 
 ```bash
 npm install vanisher
 ```
 
-Or load it from a CDN, without installing anything:
+Works with yarn, pnpm, and bun too. No build step? Use the [script tag](#script-tag).
 
-```html
-<script src="https://unpkg.com/vanisher@1.1.0/dist/index.js"></script>
-```
+## Use it
 
-## Quick Start
+### JavaScript
 
 ```js
 import { createVanisher } from "vanisher";
@@ -40,7 +58,7 @@ const vanisher = createVanisher({
 });
 ```
 
-To see it work right away, leave out `startDate` and set `deadline: Date.now() + 10_000`.
+Want to see it now? Leave out `startDate` and set `deadline: Date.now() + 10_000`. It fades in 10 seconds.
 
 ### React
 
@@ -62,7 +80,11 @@ export function Offer() {
 
 ### Next.js
 
-Use `VanisherNextWrapper` from `vanisher/next`. It takes the same props and works in Server Components. Add `"use client"` to your file only when you pass `onDeadlineReached`.
+```jsx
+import { VanisherNextWrapper } from "vanisher/next";
+```
+
+Same props as React, and it works in Server Components. Add `"use client"` to your file only when you pass `onDeadlineReached`.
 
 ### Script tag
 
@@ -79,44 +101,32 @@ Without `data-target`, the whole page fades.
 
 ## Options
 
-| Option              | What it does                     | Default                                      |
-| ------------------- | -------------------------------- | -------------------------------------------- |
-| `deadline`          | When the content is gone         | Required                                     |
-| `startDate`         | When the fade begins             | Page load                                    |
-| `targetElement`     | A CSS selector or an element     | The whole page                               |
-| `onDeadlineReached` | Runs once at the deadline        | None                                         |
-| `updateIntervalMs`  | How often the opacity is updated | 1 hour, or 1% of the total time when shorter |
-| `fadeDurationMs`    | Length of each opacity change    | `300`                                        |
+Only `deadline` is required. Dates can be a string, a `Date`, or a timestamp in milliseconds.
 
-Dates can be a string, a `Date`, or a timestamp in milliseconds.
+| Option              | What it does                     | Default        |
+| ------------------- | -------------------------------- | -------------- |
+| `deadline`          | When the content is gone         | Required       |
+| `startDate`         | When the fade begins             | Page load      |
+| `targetElement`     | A CSS selector or an element     | The whole page |
+| `onDeadlineReached` | Runs once at the deadline        | None           |
+| `updateIntervalMs`  | How often the opacity is updated | Chosen for you |
+| `fadeDurationMs`    | Length of each opacity change    | `300`          |
 
-The components take the same options as props, except `targetElement`, plus `fallback`, `className`, and `style`.
+The components take these as props, except `targetElement`, plus `fallback`, `className`, and `style`.
 
-## Methods
+`createVanisher` returns an object with `getStatus()`, `updateOptions()`, `reset()`, `destroy()`, and more. See the [JavaScript API](https://vanisher.js.org/api/core-api).
 
-| Method                   | What it does                                                               |
-| ------------------------ | -------------------------------------------------------------------------- |
-| `getStatus()`            | Returns `opacity`, `daysRemaining`, `hoursRemaining`, and `isActive`       |
-| `getDaysRemaining()`     | Returns the full days left                                                 |
-| `getDeadlineDate()`      | Returns the deadline as a `Date`                                           |
-| `updateOptions(options)` | Changes the deadline or any other option                                   |
-| `reset()`                | Starts the fade again from now, or recalculates it from `startDate` if set |
-| `destroy()`              | Stops the fade and restores the element's own styles                       |
-
-## Requirements
-
-- React 17+, only for `vanisher/react` and `vanisher/next`
-- Chrome 102+, Edge 102+, Safari 15.5+, or Firefox 112+ for full support
-
-## Notes
-
-- Without `startDate`, every page load starts the fade again at full opacity.
-- A deadline in the past hides the content as soon as the page loads.
-- VanisherJS only changes how content looks. The content stays in the page source, so enforce payment and access rules on your server.
+> [!IMPORTANT]
+> VanisherJS changes how content looks, not who can read it. The content stays in the page source, so check payments and access on your server.
 
 ## Development
 
-This repository has two workspaces: [`apps/package`](apps/package) is the npm package and [`apps/docs`](apps/docs) is the documentation site. It requires Node.js 22.22.2 or newer.
+| Folder                         | What is inside             |
+| ------------------------------ | -------------------------- |
+| [`apps/package`](apps/package) | The `vanisher` npm package |
+| [`apps/docs`](apps/docs)       | The documentation site     |
+
+With Node.js 22.22.2 or newer:
 
 ```bash
 npm ci
@@ -126,10 +136,8 @@ npm run docs:dev
 
 `npm run check` runs the format check, type-check, tests, and build.
 
-To release, update the version in `apps/package/package.json` and add an entry to [the changelog](apps/package/CHANGELOG.md). Once CI passes on `main`, the tag and GitHub release are created automatically. Then publish to npm with `npm run package:publish`.
+**Release:** update the version in `apps/package/package.json` and add an entry to the [changelog](apps/package/CHANGELOG.md). Once CI passes on `main`, the tag and GitHub release are created for you. Then run `npm run package:publish`.
 
 ## License
 
-MIT © Toufiq Hasan Kiron
-
-_"VanisherJS: Fade out by deadline"_
+MIT © [Toufiq Hasan Kiron](https://github.com/kiron0)
