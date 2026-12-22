@@ -52,7 +52,7 @@
     "CHANGELOG.md"
   ],
   "scripts": {
-    "build": "node -e \"fs.rmSync('dist',{recursive:true,force:true});fs.copyFileSync('../../LICENSE','LICENSE')\" && rollup -c",
+    "build": "node -e \"fs.rmSync('dist',{recursive:true,force:true});for(const f of ['LICENSE','CHANGELOG.md'])fs.copyFileSync('../../'+f,f)\" && rollup -c",
     "dev": "rollup -c -w",
     "type-check": "tsc --noEmit && tsc -p tsconfig.test.json",
     "test": "vitest run",

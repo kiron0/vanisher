@@ -11,3 +11,4 @@ apps/docs/.vitepress/cache/
 .env.*
 .DS_Store
 apps/package/LICENSE
+apps/package/CHANGELOG.md

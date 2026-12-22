@@ -19,7 +19,7 @@
   <a href="https://vanisher.js.org"><strong>Documentation</strong></a> ·
   <a href="https://vanisher.js.org/guide/quick-start">Quick start</a> ·
   <a href="https://vanisher.js.org/examples/overview">Examples</a> ·
-  <a href="apps/package/CHANGELOG.md">Changelog</a>
+  <a href="CHANGELOG.md">Changelog</a>
 </p>
 
 <p align="center">

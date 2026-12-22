@@ -87,7 +87,7 @@ jobs:
             index($0, heading) == 1 { found=1; next }
             found && /^## / { exit }
             found { print }
-          ' apps/package/CHANGELOG.md > changes.md
+          ' CHANGELOG.md > changes.md
           if ! grep -q '[^[:space:]]' changes.md; then
             echo "Missing changelog entry for $TAG" >&2
             exit 1

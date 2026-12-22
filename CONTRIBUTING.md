@@ -69,7 +69,7 @@ For maintainers:
 
 1. Update the version in `apps/package/package.json`, then run `npm install` to update the lockfile.
 2. Update the version in the script tag examples in the READMEs and docs.
-3. Add an entry to `apps/package/CHANGELOG.md`.
+3. Add an entry to `CHANGELOG.md`.
 4. Merge to `main`. Once CI passes, the tag and GitHub release are created automatically.
 5. Publish to npm from an updated `main`:
 

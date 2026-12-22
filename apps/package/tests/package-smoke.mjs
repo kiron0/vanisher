@@ -30,6 +30,12 @@ for (const core of [require("vanisher"), await importEntry(".")]) {
 }
 assert.equal(globalThis.Vanisher, undefined);
 
+const changelog = await readFile(
+  path.join(packageRoot, "CHANGELOG.md"),
+  "utf8",
+);
+assert.ok(changelog.includes(`## [${manifest.version}]`));
+
 const React = require("react");
 const { renderToString } = require("react-dom/server");
 
