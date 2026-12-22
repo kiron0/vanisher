@@ -175,15 +175,14 @@ describe("environment mismatch", () => {
   });
 
   it("renders children when Next.js is not detected", () => {
-    const error = vi.spyOn(console, "error").mockImplementation(() => {});
-    vi.spyOn(console, "warn").mockImplementation(() => {});
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     const { host, unmount } = mount(
       <VanisherNextWrapper deadline={fromNow(DAY)} fallback="expired">
         content
       </VanisherNextWrapper>,
     );
     expect(host.textContent).toBe("content");
-    expect(error).toHaveBeenCalledTimes(1);
+    expect(warn).toHaveBeenCalledTimes(1);
     unmount();
   });
 

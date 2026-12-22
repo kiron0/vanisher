@@ -36,5 +36,5 @@ Notable changes follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 
 - `react` and `react-dom` are optional peer dependencies.
-- The notice for using `vanisher/react` in Next.js appears only during development.
+- The notice for using `vanisher/react` in Next.js appears only during development. Console warnings are one line and appear once.
 - The npm package is about 40% smaller and includes the license.

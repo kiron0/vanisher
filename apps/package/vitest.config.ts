@@ -6,9 +6,5 @@ export default defineConfig({
     globals: true,
     include: ["tests/**/*.test.{ts,tsx}"],
     setupFiles: ["tests/setupTests.ts"],
-    coverage: {
-      include: ["src/**/*.{ts,tsx}"],
-      reporter: ["text", "lcov"],
-    },
   },
 });

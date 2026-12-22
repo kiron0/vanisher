@@ -10,8 +10,8 @@
     "preview": "vitepress preview"
   },
   "devDependencies": {
+    "@fontsource-variable/onest": "^5.3.2",
     "@fontsource/ibm-plex-mono": "^5.3.2",
-    "@fontsource/ibm-plex-sans": "^5.3.1",
     "vitepress": "^2.0.0-alpha.12",
     "vue": "^3.5.48"
   }

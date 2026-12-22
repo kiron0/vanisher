@@ -21,23 +21,4 @@ interface VanisherWrapperProps extends Omit<VanisherOptions, "targetElement"> {
   fallback?: React.ReactNode;
 }
 
-interface EnvDetectionResult {
-  isNextJS: boolean;
-  isClient: boolean;
-}
-
-interface WarningConfig {
-  title: string;
-  message: string;
-  currentImport: string;
-  recommendedImport: string;
-  errorMessage: string;
-}
-
-export {
-  type EnvDetectionResult,
-  type VanisherOptions,
-  type VanisherResult,
-  type VanisherWrapperProps,
-  type WarningConfig,
-};
+export { type VanisherOptions, type VanisherResult, type VanisherWrapperProps };

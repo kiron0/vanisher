@@ -1,13 +1,10 @@
 import * as React from "react";
 import { type VanisherWrapperProps } from "./types";
 import { useVanisher } from "./useVanisher";
-import {
-  createWarningFunction,
-  isNextJS,
-  NEXTJS_WARNING_CONFIG,
-} from "./utils";
+import { isNextJS, warnOnce } from "./utils";
 
-const showNextJSWarning = createWarningFunction(NEXTJS_WARNING_CONFIG);
+const NOT_NEXT_JS_WARNING =
+  "Vanisher: vanisher/next is used outside Next.js. Import VanisherReactWrapper from vanisher/react instead.";
 
 // Memoized component to prevent unnecessary re-renders
 const VanisherNextWrapper: React.FC<VanisherWrapperProps> = React.memo(
@@ -21,7 +18,7 @@ const VanisherNextWrapper: React.FC<VanisherWrapperProps> = React.memo(
     // Environment detection effect
     React.useEffect(() => {
       if (!isNextJS()) {
-        showNextJSWarning();
+        warnOnce(NOT_NEXT_JS_WARNING);
       }
     }, []);
 

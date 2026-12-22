@@ -1,183 +1,47 @@
-# React Components
+# React Component
 
-A React component that fades its children out by a deadline.
-
-## `VanisherReactWrapper`
-
-A React component that wraps content and automatically fades it out based on a deadline.
-
-### Props
-
-| Prop                | Type             | Required | Description                                       |
-| ------------------- | ---------------- | -------- | ------------------------------------------------- |
-| `deadline`          | `Date \| string \| number` | Yes      | The target date when opacity should reach 0       |
-| `startDate` | `Date \| string \| number` | No | When the fade began (default: first render) |
-| `children`          | `ReactNode`      | No       | The content to wrap and fade                      |
-| `className`         | `string`         | No       | CSS class name for the wrapper div                |
-| `style`             | `CSSProperties`  | No       | Inline styles for the wrapper div                 |
-| `onDeadlineReached` | `function`       | No       | Callback function called when deadline is reached |
-| `updateIntervalMs`  | `number`         | No       | How often to update opacity in milliseconds       |
-| `fadeDurationMs`    | `number`         | No       | CSS transition duration in milliseconds           |
-| `fallback` | `ReactNode` | No | Content shown in place of `children` once the deadline is reached |
-
-### Basic Usage
+`VanisherReactWrapper` fades everything you put inside it.
 
 ```jsx
-import React from "react";
 import { VanisherReactWrapper } from "vanisher/react";
 
-function InvoicePage() {
-  return (
-    <VanisherReactWrapper deadline="2030-12-31T23:59:59">
-      <div className="invoice">
-        <h1>Invoice #12345</h1>
-        <p>Amount: $500.00</p>
-        <p>Due Date: December 31st, 2030</p>
-      </div>
-    </VanisherReactWrapper>
-  );
-}
-```
-
-### With Custom Styling
-
-```jsx
-import React from "react";
-import { VanisherReactWrapper } from "vanisher/react";
-
-function PromotionalBanner() {
+export function Offer() {
   return (
     <VanisherReactWrapper
-      deadline="2030-12-31T23:59:59"
-      className="promo-banner"
-      style={{
-        padding: "20px",
-        backgroundColor: "#ff6b6b",
-        color: "white",
-        borderRadius: "8px",
-      }}
+      startDate="2030-12-01T00:00:00Z"
+      deadline="2030-12-31T23:59:59Z"
+      fallback={<p>This offer has ended</p>}
     >
-      <h2>Special offer</h2>
-      <p>This offer expires on December 31st, 2030</p>
+      <h2>Summer sale</h2>
     </VanisherReactWrapper>
   );
 }
 ```
 
-### With Callback
+## Props
 
-```jsx
-import React from "react";
-import { VanisherReactWrapper } from "vanisher/react";
+Only `deadline` is required.
 
-function LimitedContent() {
-  const handleDeadlineReached = () => {
-    console.log("Content has expired!");
-    // Show upgrade modal or redirect
-  };
+| Prop                | What it does                                    | If you leave it out              |
+| ------------------- | ----------------------------------------------- | -------------------------------- |
+| `deadline`          | When the content is gone                        | Required                         |
+| `startDate`         | When the fade begins                            | When the component first appears |
+| `children`          | The content that fades                          | Nothing                          |
+| `fallback`          | What to show instead, once the deadline arrives | An empty space                   |
+| `onDeadlineReached` | Runs your code at the deadline                  | Nothing runs                     |
+| `updateIntervalMs`  | How often the opacity is updated                | Chosen for you                   |
+| `fadeDurationMs`    | How smooth each update looks                    | `300`                            |
+| `className`         | CSS class for the wrapper `<div>`               | None                             |
+| `style`             | Inline styles for the wrapper `<div>`           | None                             |
 
-  return (
-    <VanisherReactWrapper
-      deadline="2030-12-31T23:59:59"
-      onDeadlineReached={handleDeadlineReached}
-    >
-      <div className="limited-content">
-        <h1>Exclusive Content</h1>
-        <p>This content will fade out by the deadline</p>
-      </div>
-    </VanisherReactWrapper>
-  );
-}
-```
+[Options](/guide/configuration) explains each one in detail.
 
-### With Custom Configuration
+## Good to know
 
-```jsx
-import React from "react";
-import { VanisherReactWrapper } from "vanisher/react";
+- Your content is wrapped in a `<div>`.
+- When your app re-renders, the fade continues. It does not start again.
+- `onDeadlineReached` runs once per deadline. You can set state in it.
+- If the date is invalid, the content stays visible and the error is logged in the console.
+- Using Next.js? Use the [Next.js component](/api/next) instead.
 
-function CustomVanisher() {
-  return (
-    <VanisherReactWrapper
-      deadline="2030-12-31T23:59:59"
-      updateIntervalMs={1000 * 60 * 5} // Update every 5 minutes
-      fadeDurationMs={800} // 800ms fade transition
-      onDeadlineReached={() => {
-        // Custom logic when deadline is reached
-        window.location.href = "/expired";
-      }}
-    >
-      <div className="custom-content">
-        <h1>Custom Fading Content</h1>
-        <p>This will fade out with custom settings</p>
-      </div>
-    </VanisherReactWrapper>
-  );
-}
-```
-
-### With Fallback
-
-```jsx
-import React from "react";
-import { VanisherReactWrapper } from "vanisher/react";
-
-function ExpiringContent() {
-  return (
-    <VanisherReactWrapper
-      deadline="2030-12-31T23:59:59"
-      fallback={<div>Content has expired</div>}
-    >
-      <div className="expiring-content">
-        <h1>Expiring Content</h1>
-        <p>This content will fade out by the deadline</p>
-      </div>
-    </VanisherReactWrapper>
-  );
-}
-```
-
-## Next.js Compatibility
-
-Use [`VanisherNextWrapper`](/api/next) in Next.js. When `VanisherReactWrapper` detects Next.js during development, it logs a warning and shows a notice instead of your content. In production it renders and fades normally, so visitors never see the notice.
-
-## Performance Considerations
-
-- The component only initializes VanisherJS on the client side
-- Uses `useRef` to avoid unnecessary re-renders
-- Automatically cleans up resources when unmounted
-- Re-rendering the parent does not restart the fade
-
-## Error Handling
-
-The component includes built-in error handling:
-
-```jsx
-import React from "react";
-import { VanisherReactWrapper } from "vanisher/react";
-
-function ErrorHandledContent() {
-  return (
-    <VanisherReactWrapper
-      deadline="invalid-date"
-      onDeadlineReached={() => console.log("Deadline reached")}
-    >
-      <div>This will show an error in console if deadline is invalid</div>
-    </VanisherReactWrapper>
-  );
-}
-```
-
-## Styling Tips
-
-- The wrapper div can be styled with `className` and `style` props
-- CSS transitions are automatically applied for smooth opacity changes
-- Consider using CSS-in-JS solutions for dynamic styling
-- The wrapper maintains the original element structure
-
-## Next Steps
-
-- [Next.js Components](/api/next) - Next.js-specific components
-- [Core API](/api/core-api) - Core VanisherJS functionality
-- [Types](/api/types) - TypeScript type definitions
-- [Examples](/examples/overview) - React usage examples
+[See React examples](/examples/react)

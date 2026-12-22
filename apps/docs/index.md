@@ -10,7 +10,7 @@ hero:
   actions:
     - theme: brand
       text: Get started
-      link: /guide/installation
+      link: /guide/introduction
     - theme: alt
       text: View on GitHub
       link: https://github.com/kiron0/vanisher
@@ -38,8 +38,9 @@ features:
 import { createVanisher } from "vanisher";
 
 createVanisher({
-  deadline: "2030-12-31T23:59:59Z",
   targetElement: "#invoice",
+  startDate: "2030-12-01T00:00:00Z",
+  deadline: "2030-12-31T23:59:59Z",
 });
 ```
 
@@ -49,6 +50,7 @@ import { VanisherReactWrapper } from "vanisher/react";
 export function Invoice() {
   return (
     <VanisherReactWrapper
+      startDate="2030-12-01T00:00:00Z"
       deadline="2030-12-31T23:59:59Z"
       fallback={<p>This invoice is overdue</p>}
     >
@@ -64,6 +66,7 @@ import { VanisherNextWrapper } from "vanisher/next";
 export default function Page() {
   return (
     <VanisherNextWrapper
+      startDate="2030-12-01T00:00:00Z"
       deadline="2030-12-31T23:59:59Z"
       fallback={<p>This invoice is overdue</p>}
     >
@@ -76,8 +79,9 @@ export default function Page() {
 ```html [Script tag]
 <script
   src="https://unpkg.com/vanisher@1.1.0/dist/index.js"
-  data-deadline="2030-12-31T23:59:59Z"
   data-target="#invoice"
+  data-start-date="2030-12-01T00:00:00Z"
+  data-deadline="2030-12-31T23:59:59Z"
 ></script>
 ```
 

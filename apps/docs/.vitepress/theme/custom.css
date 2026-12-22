@@ -1,5 +1,5 @@
 :root {
-  --vp-font-family-base: "IBM Plex Sans", system-ui, sans-serif;
+  --vp-font-family-base: "Onest Variable", system-ui, sans-serif;
   --vp-font-family-mono: "IBM Plex Mono", ui-monospace, monospace;
 
   --vp-c-bg: #f7f4ee;
@@ -32,6 +32,7 @@
   --vp-button-alt-active-bg: var(--vp-c-bg-alt);
   --vp-button-alt-active-text: var(--vp-c-text-1);
 
+  --home-gradient-color: rgba(249, 112, 21, 0.1);
   --vp-home-hero-name-color: var(--vp-c-text-1);
 }
 
@@ -49,6 +50,16 @@
 
   --vp-c-brand-1: #ff8a3d;
   --vp-c-brand-2: #ffa366;
+
+  --home-gradient-color: rgba(249, 112, 21, 0.09);
+}
+
+.Layout:has(.VPHome) {
+  background: linear-gradient(
+    to bottom,
+    var(--home-gradient-color),
+    transparent 640px
+  );
 }
 
 .vp-doc h1,
@@ -80,6 +91,7 @@
 
 .VPHero .tagline {
   max-width: 32rem !important;
+  text-wrap: balance;
   font-size: 18px !important;
   line-height: 28px !important;
   font-weight: 400 !important;
@@ -117,6 +129,21 @@
 
 .VPFeature .details {
   font-weight: 400 !important;
+}
+
+@media (max-width: 639px) {
+  .vp-doc th,
+  .vp-doc td {
+    padding: 8px;
+    font-size: 13px;
+    line-height: 20px;
+  }
+
+  .vp-doc td code {
+    padding: 0;
+    background: transparent;
+    font-size: 12px;
+  }
 }
 
 @media (max-width: 959px) {

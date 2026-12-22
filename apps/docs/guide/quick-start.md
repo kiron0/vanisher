@@ -1,303 +1,73 @@
 # Quick Start
 
-The most common ways to use VanisherJS, from a single element to a whole site.
+Fade your first element in three steps. This page uses JavaScript. For other setups, see [React](/examples/react), [Next.js](/examples/next), or [Script tag](/examples/script-tag-demo).
 
-## Basic Vanilla JavaScript Usage
+## 1. Pick what should fade
 
-### 1. Simple Element Fading
+Give the element an `id`:
+
+```html
+<div id="offer">
+  <h2>Summer sale</h2>
+  <p>20% off all plans</p>
+</div>
+```
+
+## 2. Try it with a short deadline
+
+Set the deadline 10 seconds from now, so you can watch it work:
 
 ```javascript
 import { createVanisher } from "vanisher";
 
-// Fade out an element until December 31st, 2030
-const vanisher = createVanisher({
-  deadline: "2030-12-31T23:59:59",
-  targetElement: "#my-content",
+createVanisher({
+  targetElement: "#offer",
+  deadline: Date.now() + 10_000,
 });
 ```
 
-### 2. Fade Entire Website
+Open the page. The offer fades away over 10 seconds.
+
+Run this code after the element is on the page. If nothing happens, see [Troubleshooting](/guide/troubleshooting#nothing-fades).
+
+## 3. Set the real dates
+
+Replace the test deadline with your own dates:
 
 ```javascript
-import { createVanisher } from "vanisher";
-
-// Fade out the entire website body
-const vanisher = createVanisher({
-  deadline: new Date("2030-12-31T23:59:59"),
-  targetElement: "body",
+createVanisher({
+  targetElement: "#offer",
+  startDate: "2030-12-01T00:00:00Z",
+  deadline: "2030-12-31T23:59:59Z",
 });
 ```
 
-### 3. With Custom Callback
+- `startDate` is when the fade begins. The content is fully visible until then.
+- `deadline` is when the content is gone.
+
+::: warning Do not skip startDate
+Without `startDate`, the fade begins each time the page loads. A visitor who reloads the page sees it fully visible again.
+:::
+
+## Do something at the deadline
+
+Add `onDeadlineReached` to run your own code when time is up:
 
 ```javascript
-import { createVanisher } from "vanisher";
-
-const vanisher = createVanisher({
-  deadline: "2030-12-31T23:59:59",
-  targetElement: "#invoice",
+createVanisher({
+  targetElement: "#offer",
+  startDate: "2030-12-01T00:00:00Z",
+  deadline: "2030-12-31T23:59:59Z",
   onDeadlineReached: () => {
-    console.log("Invoice has expired!");
-    // Redirect to payment page
-    window.location.href = "/payment";
+    document.querySelector("#offer-ended").hidden = false;
   },
 });
 ```
 
-## React Integration
+If the deadline has already passed when the page loads, the code runs right away.
 
-### 1. Basic React Component
+## Next steps
 
-```jsx
-import React from "react";
-import { VanisherReactWrapper } from "vanisher/react";
-
-function InvoicePage() {
-  return (
-    <VanisherReactWrapper deadline="2030-12-31T23:59:59">
-      <div className="invoice">
-        <h1>Invoice #12345</h1>
-        <p>Amount: $500.00</p>
-        <p>Due Date: December 31st, 2030</p>
-      </div>
-    </VanisherReactWrapper>
-  );
-}
-```
-
-### 2. With Custom Styling
-
-```jsx
-import React from "react";
-import { VanisherReactWrapper } from "vanisher/react";
-
-function PromotionalBanner() {
-  return (
-    <VanisherReactWrapper
-      deadline="2030-12-31T23:59:59"
-      className="promo-banner"
-      style={{
-        padding: "20px",
-        backgroundColor: "#ff6b6b",
-        color: "white",
-      }}
-    >
-      <h2>Special offer</h2>
-      <p>This offer expires on December 31st, 2030</p>
-    </VanisherReactWrapper>
-  );
-}
-```
-
-### 3. With Fallback
-
-```jsx
-import React from "react";
-import { VanisherReactWrapper } from "vanisher/react";
-
-function LimitedContent() {
-  return (
-    <VanisherReactWrapper
-      deadline="2030-12-31T23:59:59"
-      fallback={<div>Content has expired</div>}
-    >
-      <div className="limited-content">
-        <h1>Exclusive Content</h1>
-        <p>This content will fade out by the deadline</p>
-      </div>
-    </VanisherReactWrapper>
-  );
-}
-```
-
-## Next.js Integration
-
-### 1. Basic Next.js Component
-
-```jsx
-import { VanisherNextWrapper } from "vanisher/next";
-
-export default function EventPage() {
-  return (
-    <VanisherNextWrapper deadline="2030-12-31T23:59:59">
-      <div className="event-details">
-        <h1>Annual Conference</h1>
-        <p>Two days of talks and workshops</p>
-        <p>Registration closes on December 31st</p>
-      </div>
-    </VanisherNextWrapper>
-  );
-}
-```
-
-### 2. With Server-Side Rendering
-
-```jsx
-import { VanisherNextWrapper } from "vanisher/next";
-
-export default function TrialPage() {
-  return (
-    <VanisherNextWrapper
-      deadline="2030-12-31T23:59:59"
-      fallback={<div>Trial period has ended</div>}
-    >
-      <div className="trial-content">
-        <h1>Free Trial</h1>
-        <p>Enjoy premium features until December 31st</p>
-        <button>Upgrade Now</button>
-      </div>
-    </VanisherNextWrapper>
-  );
-}
-```
-
-## Script Tag Usage
-
-### 1. Basic HTML Implementation
-
-```html
-<!DOCTYPE html>
-<html>
-  <head>
-    <title>VanisherJS Demo</title>
-  </head>
-  <body>
-    <div id="content">
-      <h1>This content will fade out</h1>
-      <p>By December 31st, 2030, this will be invisible</p>
-    </div>
-
-    <script src="https://unpkg.com/vanisher@latest/dist/index.js"></script>
-    <script>
-      const vanisher = new Vanisher({
-        deadline: "2030-12-31T23:59:59",
-        targetElement: "#content",
-      });
-    </script>
-  </body>
-</html>
-```
-
-### 2. With Data Attributes
-
-```html
-<!DOCTYPE html>
-<html>
-  <head>
-    <title>Auto-Initialized VanisherJS</title>
-  </head>
-  <body>
-    <script
-      src="https://unpkg.com/vanisher@latest/dist/index.js"
-      data-deadline="2030-12-31T23:59:59"
-    ></script>
-
-    <div>
-      <h1>Auto-fading page</h1>
-      <p>The whole page fades out automatically</p>
-    </div>
-  </body>
-</html>
-```
-
-## Advanced Configuration
-
-### 1. Custom Update Intervals
-
-```javascript
-import { createVanisher } from "vanisher";
-
-const vanisher = createVanisher({
-  deadline: "2030-12-31T23:59:59",
-  targetElement: "#content",
-  updateIntervalMs: 1000 * 60 * 5, // Update every 5 minutes
-  fadeDurationMs: 500, // 500ms fade transition
-});
-```
-
-### 2. Dynamic Deadline Updates
-
-```javascript
-import { createVanisher } from "vanisher";
-
-const vanisher = createVanisher({
-  deadline: "2030-12-31T23:59:59",
-  targetElement: "#content",
-});
-
-// Update deadline dynamically
-vanisher.updateOptions({
-  deadline: "2031-01-15T23:59:59",
-});
-```
-
-### 3. Status Monitoring
-
-```javascript
-import { createVanisher } from "vanisher";
-
-const vanisher = createVanisher({
-  deadline: "2030-12-31T23:59:59",
-  targetElement: "#content",
-});
-
-// Check current status
-const status = vanisher.getStatus();
-console.log(`Opacity: ${status.opacity}`);
-console.log(`Days remaining: ${status.daysRemaining}`);
-console.log(`Hours remaining: ${status.hoursRemaining}`);
-console.log(`Is active: ${status.isActive}`);
-```
-
-## Common Patterns
-
-### 1. Invoice Management
-
-```javascript
-import { createVanisher } from "vanisher";
-
-function createInvoiceVanisher(invoiceId, dueDate) {
-  return createVanisher({
-    deadline: dueDate,
-    targetElement: `#invoice-${invoiceId}`,
-    onDeadlineReached: () => {
-      // Send reminder email
-      sendReminderEmail(invoiceId);
-      // Show payment modal
-      showPaymentModal(invoiceId);
-    },
-  });
-}
-
-// Usage
-const invoice1 = createInvoiceVanisher("123", "2030-12-31T23:59:59");
-```
-
-### 2. Seasonal Content
-
-```javascript
-import { createVanisher } from "vanisher";
-
-function createSeasonalVanisher(endDate) {
-  return createVanisher({
-    deadline: endDate,
-    targetElement: ".seasonal-content",
-    onDeadlineReached: () => {
-      // Hide seasonal content
-      document.querySelector(".seasonal-content").style.display = "none";
-    },
-  });
-}
-
-// Christmas content until January 1st
-const christmasContent = createSeasonalVanisher("2031-01-01T00:00:00");
-```
-
-## Next Steps
-
-Now that you have the basics, explore:
-
-- **[How It Works](/guide/how-it-works)** - Understand the internal mechanics
-- **[Configuration](/guide/configuration)** - Fine-tune behavior options
-- **[API Reference](/api/core-api)** - Complete method documentation
-- **[Examples](/examples/overview)** - Real-world implementation patterns
+- [All options](/guide/configuration)
+- [How to write dates](/guide/deadlines)
+- [Examples to copy](/examples/overview)

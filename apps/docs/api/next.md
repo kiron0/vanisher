@@ -1,231 +1,70 @@
-# Next.js Components
+# Next.js Component
 
-A Next.js component that fades its children out by a deadline.
-
-## `VanisherNextWrapper`
-
-A Next.js component that wraps content and automatically fades it out based on a deadline, with built-in SSR considerations.
-
-### Props
-
-| Prop                | Type             | Required | Description                                                |
-| ------------------- | ---------------- | -------- | ---------------------------------------------------------- |
-| `deadline`          | `Date \| string \| number` | Yes      | The target date when opacity should reach 0                |
-| `startDate` | `Date \| string \| number` | No | When the fade began (default: first render) |
-| `children`          | `ReactNode`      | No       | The content to wrap and fade                               |
-| `className`         | `string`         | No       | CSS class name for the wrapper div                         |
-| `style`             | `CSSProperties`  | No       | Inline styles for the wrapper div                          |
-| `onDeadlineReached` | `function`       | No       | Callback function called when deadline is reached          |
-| `updateIntervalMs`  | `number`         | No       | How often to update opacity in milliseconds                |
-| `fadeDurationMs`    | `number`         | No       | CSS transition duration in milliseconds                    |
-| `fallback` | `ReactNode` | No | Content shown in place of `children` once the deadline is reached |
-
-### Basic Usage
+`VanisherNextWrapper` fades everything you put inside it.
 
 ```jsx
-"use client";
-
 import { VanisherNextWrapper } from "vanisher/next";
 
-export default function EventPage() {
-  return (
-    <VanisherNextWrapper deadline="2030-12-31T23:59:59">
-      <div className="event-details">
-        <h1>Annual Conference</h1>
-        <p>Two days of talks and workshops</p>
-        <p>Registration closes on December 31st</p>
-      </div>
-    </VanisherNextWrapper>
-  );
-}
-```
-
-### With Custom Styling
-
-```jsx
-"use client";
-
-import { VanisherNextWrapper } from "vanisher/next";
-
-export default function PromotionalPage() {
+export function Offer() {
   return (
     <VanisherNextWrapper
-      deadline="2030-12-31T23:59:59"
-      className="promo-wrapper"
-      style={{
-        background: "#1f1b16",
-        color: "white",
-        padding: "2rem",
-        borderRadius: "12px",
-      }}
+      startDate="2030-12-01T00:00:00Z"
+      deadline="2030-12-31T23:59:59Z"
+      fallback={<p>This offer has ended</p>}
     >
-      <h1>Limited time offer</h1>
-      <p>Get 50% off until December 31st, 2030</p>
-      <button className="cta-button">Claim Offer</button>
+      <h2>Summer sale</h2>
     </VanisherNextWrapper>
   );
 }
 ```
 
-### With Dynamic Deadlines
+## Props
+
+Only `deadline` is required.
+
+| Prop                | What it does                                    | If you leave it out              |
+| ------------------- | ----------------------------------------------- | -------------------------------- |
+| `deadline`          | When the content is gone                        | Required                         |
+| `startDate`         | When the fade begins                            | When the component first appears |
+| `children`          | The content that fades                          | Nothing                          |
+| `fallback`          | What to show instead, once the deadline arrives | An empty space                   |
+| `onDeadlineReached` | Runs your code at the deadline                  | Nothing runs                     |
+| `updateIntervalMs`  | How often the opacity is updated                | Chosen for you                   |
+| `fadeDurationMs`    | How smooth each update looks                    | `300`                            |
+| `className`         | CSS class for the wrapper `<div>`               | None                             |
+| `style`             | Inline styles for the wrapper `<div>`           | None                             |
+
+[Options](/guide/configuration) explains each one in detail.
+
+## Good to know
+
+- It works with the App Router and the Pages Router.
+- You can use it in a Server Component. Add `"use client"` to your file only when you pass `onDeadlineReached`.
+- When the page re-renders, the fade continues. It does not start again.
+- If the date is invalid, the content stays visible and the error is logged in the console.
+
+## What the server sends
+
+The server always sends `children` in the HTML, even after the deadline. The browser then hides them or shows `fallback`.
+
+This means expired content can still be read in the page source. If it must stay private, check the date on the server and don't render it:
 
 ```jsx
-"use client";
+export default async function Page() {
+  const offer = await getOffer();
 
-import { VanisherNextWrapper } from "vanisher/next";
-
-export default function DynamicPage({ endDate }) {
-  return (
-    <VanisherNextWrapper
-      deadline={endDate}
-      fallback={<div>Offer has expired</div>}
-    >
-      <div className="dynamic-content">
-        <h1>Dynamic Content</h1>
-        <p>This content will fade out based on the provided end date</p>
-      </div>
-    </VanisherNextWrapper>
-  );
-}
-```
-
-### With Callback Functions
-
-```jsx
-"use client";
-
-import { VanisherNextWrapper } from "vanisher/next";
-
-export default function CallbackPage() {
-  const handleDeadlineReached = () => {
-    // This will only run on the client side
-    console.log("Deadline reached!");
-    // You could trigger analytics, show modals, etc.
-  };
-
-  return (
-    <VanisherNextWrapper
-      deadline="2030-12-31T23:59:59"
-      onDeadlineReached={handleDeadlineReached}
-      fallback={<div>Content expired</div>}
-    >
-      <div className="callback-content">
-        <h1>Content with Callback</h1>
-        <p>This will trigger a callback when the deadline is reached</p>
-      </div>
-    </VanisherNextWrapper>
-  );
-}
-```
-
-## SSR Considerations
-
-The `VanisherNextWrapper` is specifically designed for Next.js applications:
-
-- `children` are rendered on the server, so they are present in the HTML even after the deadline. Do not send content that must stay private.
-- If the deadline has passed at render time, the HTML is sent with `opacity: 0`.
-- `fallback` replaces `children` in the browser once the deadline is reached, including on static pages built before the deadline.
-- Outside Next.js the component still works and logs a warning during development.
-
-## Best Practices
-
-### 1. Always Provide Fallback
-
-```jsx
-<VanisherNextWrapper
-  deadline="2030-12-31T23:59:59"
-  fallback={<div>Content has expired</div>}
->
-  {/* Main content */}
-</VanisherNextWrapper>
-```
-
-### 2. Use Meaningful Fallback Content
-
-```jsx
-<VanisherNextWrapper
-  deadline="2030-12-31T23:59:59"
-  fallback={
-    <div className="expired-message">
-      <h2>This offer has expired</h2>
-      <p>Check back for new offers</p>
-    </div>
+  if (new Date(offer.endsAt) <= new Date()) {
+    return <p>This offer has ended</p>;
   }
->
-  {/* Expired content */}
-</VanisherNextWrapper>
-```
 
-### 3. Handle Edge Cases
-
-```jsx
-<VanisherNextWrapper
-  deadline={isValidDate(endDate) ? endDate : "2030-12-31T23:59:59"}
-  fallback={<div>Content has expired</div>}
->
-  {/* Content */}
-</VanisherNextWrapper>
-```
-
-## "use client" Directive
-
-The package ships with the `"use client"` directive, so you can render `VanisherNextWrapper` directly from a Server Component.
-
-Add `"use client"` to your own file when you pass `onDeadlineReached`, because functions cannot cross from Server to Client Components. The Pages Router never needs the directive.
-
-## Integration with Next.js Features
-
-### App Router
-
-```jsx
-// app/page.tsx
-import { VanisherNextWrapper } from "vanisher/next";
-
-export default function Page() {
   return (
-    <VanisherNextWrapper deadline="2030-12-31T23:59:59">
-      <h1>App Router Page</h1>
+    <VanisherNextWrapper startDate={offer.startsAt} deadline={offer.endsAt}>
+      <h2>{offer.title}</h2>
     </VanisherNextWrapper>
   );
 }
 ```
 
-### Pages Router
+This check needs a page that is rendered on each request. On a static page, it only runs when the page is built.
 
-```jsx
-// pages/index.tsx
-// No "use client" directive needed for Pages Router
-
-import { VanisherNextWrapper } from "vanisher/next";
-
-export default function HomePage() {
-  return (
-    <VanisherNextWrapper deadline="2030-12-31T23:59:59">
-      <h1>Pages Router Page</h1>
-    </VanisherNextWrapper>
-  );
-}
-```
-
-### Dynamic Routes
-
-```jsx
-// pages/offers/[id].tsx
-import { VanisherNextWrapper } from "vanisher/next";
-
-export default function OfferPage({ offer }) {
-  return (
-    <VanisherNextWrapper deadline={offer.expiryDate}>
-      <h1>{offer.title}</h1>
-      <p>{offer.description}</p>
-    </VanisherNextWrapper>
-  );
-}
-```
-
-## Next Steps
-
-- [React Components](/api/react) - React-specific components
-- [Core API](/api/core-api) - Core VanisherJS functionality
-- [Types](/api/types) - TypeScript type definitions
-- [Examples](/examples/overview) - Next.js usage examples
+[See Next.js examples](/examples/next)

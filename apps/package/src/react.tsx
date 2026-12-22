@@ -1,14 +1,10 @@
 import * as React from "react";
 import { type VanisherWrapperProps } from "./types";
 import { useVanisher } from "./useVanisher";
-import {
-  createWarningFunction,
-  isNextJS,
-  isProduction,
-  REACT_WARNING_CONFIG,
-} from "./utils";
+import { isNextJS, isProduction, warnOnce } from "./utils";
 
-const showReactWarning = createWarningFunction(REACT_WARNING_CONFIG);
+const NEXT_JS_WARNING =
+  "Vanisher: vanisher/react is used in Next.js. Import VanisherNextWrapper from vanisher/next instead.";
 
 const VanisherReactWrapper: React.FC<VanisherWrapperProps> = React.memo(
   (props) => {
@@ -23,7 +19,7 @@ const VanisherReactWrapper: React.FC<VanisherWrapperProps> = React.memo(
     // Environment detection effect
     React.useEffect(() => {
       if (isNextJS() && !isProduction()) {
-        showReactWarning();
+        warnOnce(NEXT_JS_WARNING);
         setShowIncompatibleNotice(true);
       }
     }, []);
@@ -57,8 +53,8 @@ const VanisherReactWrapper: React.FC<VanisherWrapperProps> = React.memo(
           </h3>
           <p style={{ margin: "0 0 15px 0" }}>
             You&apos;re using <code>vanisher/react</code> in a Next.js project.
-            This component is incompatible with Next.js and will cause
-            SSR/hydration issues.
+            Use the Next.js component instead. Visitors to your live site never
+            see this notice.
           </p>
           <div
             style={{

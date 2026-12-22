@@ -1,127 +1,62 @@
 # Installation
 
-VanisherJS can be installed via npm, yarn, or pnpm, and also supports direct script tag usage for quick prototyping.
+There are two ways to add VanisherJS. Pick the one that matches your project.
 
-## Package Manager Installation
+## With a package manager
 
-### npm
+Use this if your project has a `package.json` file.
 
-```bash
+::: code-group
+
+```bash [npm]
 npm install vanisher
 ```
 
-### yarn
-
-```bash
+```bash [yarn]
 yarn add vanisher
 ```
 
-### pnpm
-
-```bash
+```bash [pnpm]
 pnpm add vanisher
 ```
 
-### bun
-
-```bash
+```bash [bun]
 bun add vanisher
 ```
 
-## Import Methods
+:::
 
-### ES Modules (Recommended)
+Then import the part you need:
 
-```javascript
-import { createVanisher, Vanisher } from "vanisher";
-import { VanisherReactWrapper } from "vanisher/react";
-import { VanisherNextWrapper } from "vanisher/next";
-```
+| Your project | Import                                                  |
+| ------------ | ------------------------------------------------------- |
+| JavaScript   | `import { createVanisher } from "vanisher"`             |
+| React        | `import { VanisherReactWrapper } from "vanisher/react"` |
+| Next.js      | `import { VanisherNextWrapper } from "vanisher/next"`   |
 
-### CommonJS
+`require("vanisher")` works too. TypeScript types are included.
 
-```javascript
-const { createVanisher, Vanisher } = require("vanisher");
-const { VanisherReactWrapper } = require("vanisher/react");
-const { VanisherNextWrapper } = require("vanisher/next");
-```
+## With a script tag
 
-### Script Tag (CDN)
-
-For quick prototyping or when you can't use a package manager:
+Use this for a plain HTML page. There is nothing to install.
 
 ```html
-<script src="https://unpkg.com/vanisher@latest/dist/index.js"></script>
-<script>
-  // Vanisher is now available globally
-  const vanisher = new Vanisher({
-    deadline: "2030-12-31T23:59:59",
-  });
-</script>
+<script src="https://unpkg.com/vanisher@1.1.0/dist/index.js"></script>
 ```
 
-## Package Exports
+See [Script tag](/examples/script-tag-demo) for what to do next.
 
-VanisherJS provides multiple entry points for different use cases:
+::: tip Keep the version number
+With `vanisher@1.1.0`, your page keeps working the same way when a new version comes out.
+:::
 
-| Import           | Contents                                |
-| ---------------- | --------------------------------------- |
-| `vanisher`       | `createVanisher`, `Vanisher`, and types |
-| `vanisher/react` | `VanisherReactWrapper`                  |
-| `vanisher/next`  | `VanisherNextWrapper`                   |
+## Requirements
 
-## TypeScript Support
+- React 17 or newer, only if you use the React or Next.js component
+- Chrome 102, Edge 102, Safari 15.5, Firefox 112, or newer
 
-VanisherJS includes full TypeScript support out of the box. No additional `@types` package is required.
+In older browsers the content still fades and cannot be clicked with a mouse, but it may still be reachable with the keyboard after the deadline.
 
-```typescript
-import type { VanisherOptions, VanisherResult } from "vanisher";
+## Next step
 
-const options: VanisherOptions = {
-  deadline: new Date("2030-12-31T23:59:59"),
-  targetElement: "#my-content",
-};
-```
-
-## Browser Compatibility
-
-VanisherJS supports all modern browsers:
-
-- Chrome 60+
-- Firefox 55+
-- Safari 12+
-- Edge 79+
-
-## Node.js Support
-
-- Node.js 14.0.0 or higher
-- Supports both CommonJS and ES Modules
-
-## Peer Dependencies
-
-React is optional and only needed for `vanisher/react` and `vanisher/next`:
-
-```json
-{
-  "peerDependencies": {
-    "react": ">=17",
-    "react-dom": ">=17"
-  }
-}
-```
-
-## Development Dependencies
-
-For development and testing, you might want to install:
-
-```bash
-npm install --save-dev @types/react @types/react-dom
-```
-
-## Next Steps
-
-Now that you have VanisherJS installed, check out:
-
-- **[Quick Start](/guide/quick-start)** - Get up and running in minutes
-- **[API Reference](/api/core-api)** - Learn about all available options and methods
-- **[Examples](/examples/overview)** - See real-world usage patterns
+[Fade your first element](/guide/quick-start)

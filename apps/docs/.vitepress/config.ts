@@ -83,60 +83,52 @@ export default defineConfig({
     siteTitle: "VanisherJS",
     nav: [
       { text: "Guide", link: "/guide/introduction" },
-      { text: "API", link: "/api/core-api" },
       { text: "Examples", link: "/examples/overview" },
+      { text: "Reference", link: "/api/core-api" },
     ],
-    sidebar: {
-      "/guide/": [
-        {
-          text: "Getting Started",
-          items: [
-            { text: "Introduction", link: "/guide/introduction" },
-            { text: "Installation", link: "/guide/installation" },
-            { text: "Quick Start", link: "/guide/quick-start" },
-          ],
-        },
-        {
-          text: "Core Concepts",
-          items: [
-            { text: "How It Works", link: "/guide/how-it-works" },
-            { text: "Configuration", link: "/guide/configuration" },
-            { text: "Deadlines", link: "/guide/deadlines" },
-          ],
-        },
-      ],
-      "/api/": [
-        {
-          text: "API Reference",
-          items: [
-            { text: "Core API", link: "/api/core-api" },
-            { text: "React Components", link: "/api/react" },
-            { text: "Next.js Components", link: "/api/next" },
-            { text: "Types", link: "/api/types" },
-          ],
-        },
-      ],
-      "/examples/": [
-        {
-          text: "Examples",
-          items: [
-            { text: "Overview", link: "/examples/overview" },
-            { text: "Basic Usage", link: "/examples/basic-usage" },
-            { text: "Script Tag Demo", link: "/examples/script-tag-demo" },
-            { text: "React Integration", link: "/examples/react" },
-            { text: "Next.js Integration", link: "/examples/next" },
-            { text: "Advanced Scenarios", link: "/examples/advanced" },
-            {
-              text: "React Warning Test",
-              link: "/examples/react-warning-test",
-            },
-            {
-              text: "Next.js Warning Test",
-              link: "/examples/nextjs-warning-test",
-            },
-          ],
-        },
-      ],
+    search: { provider: "local" },
+    sidebar: [
+      {
+        text: "Get started",
+        items: [
+          { text: "Introduction", link: "/guide/introduction" },
+          { text: "Installation", link: "/guide/installation" },
+          { text: "Quick start", link: "/guide/quick-start" },
+        ],
+      },
+      {
+        text: "Guide",
+        items: [
+          { text: "Options", link: "/guide/configuration" },
+          { text: "Dates and time zones", link: "/guide/deadlines" },
+          { text: "Troubleshooting", link: "/guide/troubleshooting" },
+          { text: "How it works", link: "/guide/how-it-works" },
+        ],
+      },
+      {
+        text: "Examples",
+        items: [
+          { text: "Overview", link: "/examples/overview" },
+          { text: "Complete page", link: "/examples/basic-usage" },
+          { text: "Script tag", link: "/examples/script-tag-demo" },
+          { text: "React", link: "/examples/react" },
+          { text: "Next.js", link: "/examples/next" },
+          { text: "More examples", link: "/examples/advanced" },
+        ],
+      },
+      {
+        text: "Reference",
+        items: [
+          { text: "JavaScript API", link: "/api/core-api" },
+          { text: "React component", link: "/api/react" },
+          { text: "Next.js component", link: "/api/next" },
+          { text: "TypeScript types", link: "/api/types" },
+        ],
+      },
+    ],
+    editLink: {
+      pattern: "https://github.com/kiron0/vanisher/edit/main/apps/docs/:path",
+      text: "Suggest a change to this page",
     },
     socialLinks: [
       {

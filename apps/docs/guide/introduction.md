@@ -1,65 +1,47 @@
+<script setup lang="ts">
+import FadeDemo from "../.vitepress/theme/components/FadeDemo.vue";
+</script>
+
 # Introduction
 
-VanisherJS is a JavaScript library that fades a page or element out by a deadline.
+VanisherJS makes a web page, or one part of it, slowly disappear by a date you choose.
 
-## What is VanisherJS?
+You give it a deadline. As the deadline gets closer, the content becomes more transparent. When the deadline arrives, the content is invisible and can no longer be clicked.
 
-VanisherJS gradually reduces the opacity of target elements over time until a specified deadline is reached. When the deadline arrives, the element becomes completely transparent and non-interactive.
+Drag the slider to see it:
 
-## Key Concepts
+<div class="vp-raw demo">
+  <FadeDemo />
+</div>
 
-### 1. **Deadline-Based Fading**
+## What people use it for
 
-The core concept is simple: set a deadline date, and VanisherJS will automatically calculate and apply the appropriate opacity based on how much time remains.
+- A client site with an unpaid invoice
+- An offer that ends on a certain day
+- An event page that closes after registration
+- A trial that is about to run out
 
-### 2. **Progressive Opacity Reduction**
+## Is it right for you?
 
-Instead of an abrupt disappearance, elements fade out gradually, providing a better user experience and maintaining visual continuity.
+VanisherJS is a visual effect. It works well as a reminder that time is running out.
 
-### 3. **Automatic Updates**
+It is not a lock. The content stays in the page source, and a visitor can bring it back with browser tools. To really block access, [do it on your server](/guide/configuration#security).
 
-The library continuously updates opacity values based on the current time, ensuring accurate fade progression without manual intervention.
+## Where to start
 
-## How It Works
+| You have             | Start here                              |
+| -------------------- | --------------------------------------- |
+| A plain HTML site    | [Script tag](/examples/script-tag-demo) |
+| A JavaScript project | [Quick start](/guide/quick-start)       |
+| A React app          | [React](/examples/react)                |
+| A Next.js app        | [Next.js](/examples/next)               |
 
-1. **Initialization**: Create a Vanisher instance with a deadline and target element
-2. **Time Calculation**: The library calculates time remaining until the deadline
-3. **Opacity Computation**: Opacity is determined as a ratio of remaining time to total period
-4. **Smooth Application**: CSS transitions are applied for smooth opacity changes
-5. **Continuous Updates**: Regular intervals update the opacity as time progresses
-6. **Deadline Handling**: When deadline is reached, opacity becomes 0 and cleanup occurs
+<style scoped>
+.demo {
+  margin: 32px 0 40px;
+}
 
-## Basic Example
-
-```javascript
-import { createVanisher } from "vanisher";
-
-const vanisher = createVanisher({
-  deadline: "2030-12-31T23:59:59",
-  targetElement: "#my-content",
-});
-```
-
-In this example:
-
-- The content starts fading as soon as the page loads and is gone by December 31st, 2030
-- The target element is `#my-content`
-- Opacity will gradually decrease as the deadline approaches
-- At the deadline, the element becomes completely transparent
-
-## Use Cases
-
-- **Invoice Management**: Fade out unpaid invoices after due dates
-- **Limited Offers**: Gradually hide promotional content as expiration approaches
-- **Event Countdowns**: Create urgency with fading event pages
-- **Trial Periods**: Soften access to expiring trial features
-- **Seasonal Content**: Automatically hide seasonal promotions
-- **Maintenance Windows**: Prepare users for scheduled downtime
-
-## Next Steps
-
-- **[Installation](/guide/installation)** - Learn how to install and set up VanisherJS
-- **[Quick Start](/guide/quick-start)** - Get up and running in minutes
-- **[How It Works](/guide/how-it-works)** - Deep dive into the internal mechanics
-- **[Configuration](/guide/configuration)** - Customize behavior to your needs
-- **[Deadlines](/guide/deadlines)** - Understand deadline formats and handling
+.demo .fade-demo {
+  margin: 0;
+}
+</style>

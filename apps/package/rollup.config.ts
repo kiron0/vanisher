@@ -1,4 +1,3 @@
-import commonjs from "@rollup/plugin-commonjs";
 import resolve from "@rollup/plugin-node-resolve";
 import terser from "@rollup/plugin-terser";
 import typescript from "@rollup/plugin-typescript";
@@ -9,7 +8,6 @@ const CLIENT_DIRECTIVE = '"use client";';
 
 const createPlugins = () => [
   resolve(),
-  commonjs({ include: /node_modules/ }),
   typescript({
     tsconfig: "./tsconfig.json",
     outputToFilesystem: true,

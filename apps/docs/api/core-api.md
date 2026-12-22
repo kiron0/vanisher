@@ -1,146 +1,93 @@
-# Core API
+# JavaScript API
 
-The core VanisherJS API provides the main functionality for fading elements based on deadlines.
+Everything you can do with `createVanisher`.
 
-## `createVanisher(options)`
-
-The main function to create a Vanisher instance that automatically fades elements until a specified deadline.
-
-### Parameters
-
-| Parameter           | Type                    | Required | Description                                                    |
-| ------------------- | ----------------------- | -------- | -------------------------------------------------------------- |
-| `deadline`          | `Date \| string \| number` | Yes   | The target date when opacity should reach 0                    |
-| `startDate`         | `Date \| string \| number` | No    | When the fade began (default: page load)                       |
-| `targetElement`     | `string \| HTMLElement` | No       | The DOM element to fade (default: "body")                      |
-| `onDeadlineReached` | `function`              | No       | Callback function called when deadline is reached              |
-| `updateIntervalMs`  | `number`                | No       | How often to update opacity in milliseconds (default: 3600000, or 1% of the period when shorter) |
-| `fadeDurationMs`    | `number`                | No       | CSS transition duration in milliseconds (default: 300)         |
-
-### Return Value
-
-Returns a `Vanisher` instance that can be used to control the fade effect.
-
-### Example
+## Create a fade
 
 ```javascript
 import { createVanisher } from "vanisher";
 
 const vanisher = createVanisher({
-  deadline: "2030-12-31T23:59:59",
-  targetElement: "#my-element",
-  onDeadlineReached: () => console.log("Deadline reached!"),
-  updateIntervalMs: 1000 * 60 * 5, // Update every 5 minutes
-  fadeDurationMs: 500, // 500ms fade transition
+  targetElement: "#offer",
+  startDate: "2030-12-01T00:00:00Z",
+  deadline: "2030-12-31T23:59:59Z",
 });
 ```
 
-## `Vanisher` Class
+It takes these [options](/guide/configuration) and returns an object with the methods below. `new Vanisher(options)` does the same.
 
-The main class that handles the fading logic.
+| Method                                    | What it does                             |
+| ----------------------------------------- | ---------------------------------------- |
+| [`getStatus()`](#getstatus)               | Tells you how far the fade is            |
+| [`getDaysRemaining()`](#getdaysremaining) | Returns the full days left               |
+| [`getDeadlineDate()`](#getdeadlinedate)   | Returns the deadline                     |
+| [`updateOptions()`](#updateoptions)       | Changes the deadline or any other option |
+| [`reset()`](#reset)                       | Starts the fade again from now           |
+| [`destroy()`](#destroy)                   | Stops and restores the element           |
 
-### Constructor
-
-```javascript
-new Vanisher(options);
-```
-
-Creates a new Vanisher instance with the specified options.
-
-### Methods
-
-#### `getStatus()`
-
-Returns the current status of the vanisher.
-
-**Returns:** `VanisherResult`
+## getStatus()
 
 ```javascript
 const status = vanisher.getStatus();
-console.log(`Opacity: ${status.opacity}`);
-console.log(`Days remaining: ${status.daysRemaining}`);
-console.log(`Hours remaining: ${status.hoursRemaining}`);
-console.log(`Is active: ${status.isActive}`);
 ```
 
-#### `getDeadlineDate()`
+| Field            | Example | Meaning                              |
+| ---------------- | ------- | ------------------------------------ |
+| `opacity`        | `0.5`   | From 1 (visible) to 0 (gone)         |
+| `daysRemaining`  | `15`    | Full days left                       |
+| `hoursRemaining` | `6`     | Hours left on top of the full days   |
+| `isActive`       | `true`  | `false` once the deadline has passed |
 
-Returns the deadline date.
+In this example, 15 days and 6 hours are left.
 
-**Returns:** `Date`
+## getDaysRemaining()
 
 ```javascript
-const deadline = vanisher.getDeadlineDate();
-console.log(`Deadline: ${deadline.toISOString()}`);
+vanisher.getDaysRemaining();
 ```
 
-#### `getDaysRemaining()`
+Returns `0` when less than a full day is left.
 
-Returns the number of days remaining until the deadline.
-
-**Returns:** `number`
+## getDeadlineDate()
 
 ```javascript
-const daysLeft = vanisher.getDaysRemaining();
-console.log(`Days left: ${daysLeft}`);
+vanisher.getDeadlineDate().toLocaleDateString();
 ```
 
-#### `updateOptions(newOptions)`
+Returns a `Date`. Changing it does not move the deadline. Use `updateOptions` for that.
 
-Updates the vanisher options dynamically.
+## updateOptions()
 
-**Parameters:**
-
-- `newOptions`: `Partial<VanisherOptions>` - Partial options to update
+Pass only what you want to change:
 
 ```javascript
-vanisher.updateOptions({
-  deadline: "2031-01-15T23:59:59",
-  updateIntervalMs: 1000 * 60 * 10, // Update every 10 minutes
-});
+vanisher.updateOptions({ deadline: "2031-01-15T23:59:59Z" });
 ```
 
-#### `reset()`
+If you didn't set a `startDate`, a new deadline starts the fade again from now.
 
-Restarts the fade from now. With `startDate` set, opacity is recalculated from that date instead.
+## reset()
 
 ```javascript
 vanisher.reset();
 ```
 
-#### `destroy()`
+Makes the element fully visible and starts the fade from now. If you set a `startDate`, the fade continues from that date instead.
 
-Stops the timer, removes listeners, and restores the element's original inline styles.
+## destroy()
 
 ```javascript
 vanisher.destroy();
 ```
 
-## Global Auto-Initialization
+Stops the fade and gives the element back its original styles. Call it when you remove the element or no longer need the fade, for example after a payment.
 
-When using the script tag version, VanisherJS automatically initializes if a `data-deadline` attribute is present:
+## Script tag attributes
 
-```html
-<script
-  src="https://unpkg.com/vanisher@latest/dist/index.js"
-  data-deadline="2030-12-31T23:59:59"
-></script>
-```
+| Attribute         | Same as         |
+| ----------------- | --------------- |
+| `data-deadline`   | `deadline`      |
+| `data-start-date` | `startDate`     |
+| `data-target`     | `targetElement` |
 
-The fade applies to the whole page unless `data-target` names an element. Add `data-start-date` to keep progress across page loads:
-
-```html
-<script
-  src="https://unpkg.com/vanisher@latest/dist/index.js"
-  data-start-date="2030-12-01T00:00:00Z"
-  data-deadline="2030-12-31T23:59:59Z"
-  data-target="#promo"
-></script>
-```
-
-## Next Steps
-
-- [React Components](/api/react) - React-specific API
-- [Next.js Components](/api/next) - Next.js-specific API
-- [Types](/api/types) - TypeScript type definitions
-- [Examples](/examples/overview) - See the API in action
+See [Script tag](/examples/script-tag-demo) for an example.

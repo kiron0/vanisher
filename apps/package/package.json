@@ -2,7 +2,7 @@
   "name": "vanisher",
   "version": "1.1.0",
   "type": "module",
-  "description": "Gradually fades out any website or element by reducing opacity over time until a specified deadline. Perfect for unpaid invoices, expiring offers, or time-sensitive content. Includes React and Next.js components, dynamic updates, and full TypeScript support.",
+  "description": "Fade a page or element out by a deadline. Works with JavaScript, React, Next.js, or a script tag.",
   "sideEffects": [
     "./dist/index.js"
   ],
@@ -110,7 +110,6 @@
     }
   },
   "devDependencies": {
-    "@rollup/plugin-commonjs": "^28.0.6",
     "@rollup/plugin-node-resolve": "^16.0.1",
     "@rollup/plugin-terser": "^1.1.0",
     "@rollup/plugin-typescript": "^12.1.4",

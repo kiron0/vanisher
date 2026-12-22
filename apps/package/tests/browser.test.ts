@@ -46,7 +46,6 @@ describe("script tag entry", () => {
   it("fades only the element named by data-target", async () => {
     document.body.innerHTML = '<p id="promo"></p>';
     const promo = document.body.firstElementChild as HTMLElement;
-    document.querySelector = Document.prototype.querySelector;
     await loadBrowserEntry({
       "data-deadline": "2020-01-01",
       "data-target": "#promo",
@@ -57,7 +56,6 @@ describe("script tag entry", () => {
 
   it("leaves the page untouched when data-target matches nothing", async () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
-    document.querySelector = Document.prototype.querySelector;
     await loadBrowserEntry({
       "data-deadline": "2020-01-01",
       "data-target": "#missing",
