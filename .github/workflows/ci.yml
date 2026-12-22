@@ -60,7 +60,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/consumer"
           npm install --prefix "$RUNNER_TEMP/consumer" --ignore-scripts --no-audit --no-fund \
             "$RUNNER_TEMP/$TARBALL" "react@${{ matrix.react }}" "react-dom@${{ matrix.react }}"
-      - run: node apps/package/tests/package-smoke.mjs "$RUNNER_TEMP/consumer"
+      - run: node apps/package/tests/package-smoke.ts "$RUNNER_TEMP/consumer"
 
   docs:
     runs-on: ubuntu-latest

@@ -59,7 +59,7 @@ The project uses `vitest` with `jsdom`.
 - `behavior.test.ts` and `index.test.ts`: the core library
 - `wrappers.test.tsx`: the React and Next.js components
 - `browser.test.ts`: the script tag
-- `package-smoke.mjs`: the packed package, run by CI
+- `package-smoke.ts`: the packed package, run by CI
 
 Test what a user would see, not how the code works inside. Use fake timers for anything that depends on time.
 
@@ -69,7 +69,7 @@ For maintainers:
 
 1. Update the version in `apps/package/package.json`, then run `npm install` to update the lockfile.
 2. Update the version in the script tag examples in the READMEs and docs.
-3. Add an entry to `apps/package/CHANGELOG.md`.
+3. Add an entry to `CHANGELOG.md`.
 4. Merge to `main`. Once CI passes, the tag and GitHub release are created automatically.
 5. Publish to npm from an updated `main`:
 
