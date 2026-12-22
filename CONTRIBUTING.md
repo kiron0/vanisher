@@ -59,7 +59,7 @@ The project uses `vitest` with `jsdom`.
 - `behavior.test.ts` and `index.test.ts`: the core library
 - `wrappers.test.tsx`: the React and Next.js components
 - `browser.test.ts`: the script tag
-- `package-smoke.mjs`: the packed package, run by CI
+- `package-smoke.ts`: the packed package, run by CI
 
 Test what a user would see, not how the code works inside. Use fake timers for anything that depends on time.
 
